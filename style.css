@@ -298,7 +298,7 @@ h2 em {
   background: var(--gold);
 }
 
-/* PROFILE IMAGE - CIRCULAR DESIGN */
+/* PROFILE IMAGE */
 
 .hero-side {
   position: relative;
@@ -387,25 +387,38 @@ h2 em {
   z-index: 3;
   left: -15px;
   bottom: 80px;
-  background: var(--navy-2);
-  color: #ffffff;
+
   width: 120px;
   height: 120px;
+
+  background: var(--navy-2);
+  color: #ffffff;
+
   border-radius: 50%;
+  border: 7px solid #ffffff;
+  outline: 1px solid var(--gold);
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 7px solid #ffffff;
-  outline: 1px solid var(--gold);
 }
 
 .experience-stamp strong {
   font: 600 43px/.9 var(--serif);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
 }
 
 .experience-stamp strong span {
   font-size: 24px;
+}
+
+.count-number {
+  display: inline-block;
+  min-width: 35px;
 }
 
 .experience-stamp small {
@@ -414,6 +427,49 @@ h2 em {
   letter-spacing: .1em;
   text-align: center;
   margin-top: 7px;
+}
+
+/* ROTATING OUTER RING */
+
+.experience-stamp::after {
+  content: "";
+  position: absolute;
+  inset: -13px;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 250deg,
+    #5b91c9 290deg,
+    #a9cbed 330deg,
+    transparent 360deg
+  );
+
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 1.5px)
+  );
+
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 1.5px)
+  );
+
+  animation: rotateCircle 3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotateCircle {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .hero-orbit {
@@ -1047,6 +1103,8 @@ h2 em {
     border-radius: 50%;
   }
 
+  /* MOBILE EXPERIENCE STAMP */
+
   .experience-stamp {
     left: 0;
     bottom: 55px;
@@ -1056,6 +1114,19 @@ h2 em {
 
   .experience-stamp strong {
     font-size: 32px;
+  }
+
+  .experience-stamp strong span {
+    font-size: 20px;
+  }
+
+  .experience-stamp small {
+    font-size: 8px;
+    margin-top: 5px;
+  }
+
+  .experience-stamp::after {
+    inset: -11px;
   }
 
   .hero-orbit {
